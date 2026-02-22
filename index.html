@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Macromi Boutique</title>
+
+<style>
+
+body{
+
+    margin:0;
+
+    font-family:Arial, sans-serif;
+
+    background:#f3e6ff;
+
+}
+
+/* HEADER */
+
+header{
+
+    background:linear-gradient(90deg,#6a0dad,#a64dff);
+
+    color:white;
+
+    text-align:center;
+
+    padding:20px;
+
+}
+
+/* Spherical Logo */
+
+.logo{
+
+    width:100px;
+
+    height:100px;
+
+    background:white;
+
+    border-radius:50%;
+
+    margin:auto;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:50px;
+
+    font-weight:bold;
+
+    color:#6a0dad;
+
+}
+
+/* NAVIGATION */
+
+nav{
+
+    background:#4b0082;
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+}
+
+nav a{
+
+    color:white;
+
+    padding:15px;
+
+    text-decoration:none;
+
+}
+
+nav a:hover{
+
+    background:#a64dff;
+
+}
+
+/* SECTIONS */
+
+section{
+
+    padding:40px 20px;
+
+    text-align:center;
+
+}
+
+.products{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:20px;
+
+}
+
+.card{
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:15px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+
+}
+
+select,input{
+
+    padding:6px;
+
+    margin:6px;
+
+    width:85%;
+
+}
+
+button{
+
+    background:#6a0dad;
+
+    color:white;
+
+    padding:8px 12px;
+
+    border:none;
+
+    border-radius:6px;
+
+    cursor:pointer;
+
+    margin-top:5px;
+
+}
+
+button:hover{
+
+    background:#a64dff;
+
+}
+
+#cart{
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:12px;
+
+}
+
+.hidden{
+
+    display:none;
+
+}
+
+footer{
+
+    background:#4b0082;
+
+    color:white;
+
+    padding:20px;
+
+    text-align:center;
+
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    nav{
+
+        flex-direction:column;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">M</div>
+
+<h1>MACROMI BOUTIQUE</h1>
+
+<p>Elegant | Trendy | Premium</p>
+
+</header>
+
+<nav>
+
+<a href="#collections">Collections</a>
+
+<a href="#size">Size Chart</a>
+
+<a href="#cart">Cart</a>
+
+<a href="#checkout">Checkout</a>
+
+<a href="#return">Return Policy</a>
+
+</nav>
+
+<!-- COLLECTIONS -->
+
+<section id="collections">
+
+<h2>Our Collections</h2>
+
+<div class="products">
+
+<div class="card">
+
+<h3>Saree</h3>
+
+<p>₹1500</p>
+
+<select><option>Purple</option><option>Pink</option></select>
+
+<select><option>Free Size</option></select>
+
+<button onclick="addToCart('Saree',1500)">Add to Cart</button>
+
+<button onclick="buyNow('Saree',1500)">Buy Now</button>
+
+</div>
+
+<div class="card">
+
+<h3>Chudithar</h3>
+
+<p>₹1200</p>
+
+<select><option>Green</option><option>Yellow</option></select>
+
+<select><option>S</option><option>M</option><option>L</option></select>
+
+<button onclick="addToCart('Chudithar',1200)">Add to Cart</button>
+
+<button onclick="buyNow('Chudithar',1200)">Buy Now</button>
+
+</div>
+
+<div class="card">
+
+<h3>Jeans</h3>
+
+<p>₹1000</p>
+
+<select><option>Blue</option><option>Black</option></select>
+
+<select><option>28</option><option>30</option><option>32</option></select>
+
+<button onclick="addToCart('Jeans',1000)">Add to Cart</button>
+
+<button onclick="buyNow('Jeans',1000)">Buy Now</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SIZE CHART -->
+
+<section id="size">
+
+<h2>Size Chart</h2>
+
+<p>S - 34 | M - 36 | L - 38 | XL - 40</p>
+
+</section>
+
+<!-- CART -->
+
+<section id="cart">
+
+<h2>Your Cart</h2>
+
+<ul id="cartItems"></ul>
+
+<h3>Total: ₹<span id="total">0</span></h3>
+
+<button onclick="goToCheckout()">Proceed to Checkout</button>
+
+</section>
+
+<!-- CHECKOUT -->
+
+<section id="checkout" class="hidden">
+
+<h2>Checkout Page</h2>
+
+<input type="text" id="name" placeholder="Full Name"><br>
+
+<input type="text" id="address" placeholder="Delivery Address"><br>
+
+<input type="text" id="phone" placeholder="Contact Number"><br>
+
+<h3>Payment Method</h3>
+
+<select id="paymentMethod">
+
+<option value="upi">UPI Payment</option>
+
+</select>
+
+<input type="text" id="upiId" placeholder="Enter Your UPI ID"><br>
+
+<button onclick="processPayment()">Pay Now</button>
+
+<p id="paymentMsg"></p>
+
+</section>
+
+<!-- RETURN POLICY -->
+
+<section id="return">
+
+<h2>Return Policy</h2>
+
+<p>Return within 7 days with original packaging.</p>
+
+<p>Refund will be credited to original payment method.</p>
+
+</section>
+
+<footer>
+
+© 2026 Macromi Boutique | Contact: 9876543210
+
+</footer>
+
+<script>
+
+let total=0;
+
+function addToCart(item,price){
+
+    let li=document.createElement("li");
+
+    li.textContent=item+" - ₹"+price;
+
+    document.getElementById("cartItems").appendChild(li);
+
+    total+=price;
+
+    document.getElementById("total").textContent=total;
+
+}
+
+function buyNow(item,price){
+
+    total=price;
+
+    document.getElementById("total").textContent=total;
+
+    goToCheckout();
+
+}
+
+function goToCheckout(){
+
+    if(total==0){
+
+        alert("Cart is empty!");
+
+        return;
+
+    }
+
+    document.getElementById("checkout").classList.remove("hidden");
+
+    window.location="#checkout";
+
+}
+
+function processPayment(){
+
+    let name=document.getElementById("name").value;
+
+    let address=document.getElementById("address").value;
+
+    let phone=document.getElementById("phone").value;
+
+    let upi=document.getElementById("upiId").value;
+
+    if(name && address && phone.length==10 && upi){
+
+        // Replace with your real UPI ID
+
+        let merchantUpi="yourupiid@upi";
+
+        let upiLink="upi://pay?pa="+merchantUpi+"&pn=MacromiBoutique&am="+total+"&cu=INR";
+
+        window.location.href=upiLink;
+
+        document.getElementById("paymentMsg").innerHTML=
+
+        "Redirecting to UPI App... After successful payment your order will be confirmed 💜";
+
+    }else{
+
+        document.getElementById("paymentMsg").innerHTML="Please enter valid details!";
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>
